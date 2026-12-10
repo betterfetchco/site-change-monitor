@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-09T00:00:00.000Z",
+  "creditsUsed": 1,
+  "creditsRemaining": 1499,
+  "sites": [
+    {
+      "slug": "betterfetch-home",
+      "name": "BetterFetch Homepage",
+      "url": "https://betterfetch.co",
+      "ok": true,
+      "status": "new",
+      "title": "BetterFetch — Web data infrastructure built for hard sites",
+      "statusCode": 200,
+      "sha256": "example-replaced-on-first-run",
+      "checkedAt": "2026-12-09T00:00:00.000Z"
+    }
+  ]
+}

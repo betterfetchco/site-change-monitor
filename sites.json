@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "betterfetch-home",
+    "name": "BetterFetch Homepage",
+    "url": "https://betterfetch.co",
+    "onlyMainContent": true,
+    "render": false
+  },
+  {
+    "slug": "hacker-news-guidelines",
+    "name": "Hacker News Guidelines",
+    "url": "https://news.ycombinator.com/newsguidelines.html",
+    "onlyMainContent": true,
+    "render": false
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "site-change-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency website change monitor with clean Markdown diffs, powered by BetterFetch and GitHub Actions.",
+  "scripts": {
+    "start": "node monitor.mjs",
+    "monitor": "node monitor.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
