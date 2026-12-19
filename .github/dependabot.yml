@@ -1,0 +1,25 @@
+# engineering-standard v1: dependabot/npm.yml
+#
+# Copy to .github/dependabot.yml. Covers npm and pnpm lockfiles.
+# Weekly version updates, minor and patch grouped per ecosystem; GitHub Actions
+# included. Security updates are separate: scripts/apply-repo-settings.sh turns
+# them on, and they open even when version updates are paused (see dormant.yml).
+# For a repo with several ecosystems, copy their entries into one file.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]

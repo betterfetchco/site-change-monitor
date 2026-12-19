@@ -6,10 +6,17 @@
   "description": "Zero-dependency website change monitor with clean Markdown diffs, powered by BetterFetch and GitHub Actions.",
   "scripts": {
     "start": "node monitor.mjs",
-    "monitor": "node monitor.mjs"
+    "monitor": "node monitor.mjs",
+    "lint": "oxlint",
+    "test": "node --test",
+    "verify": "npm run lint && npm test"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.24.0 <25"
   },
-  "license": "MIT"
+  "packageManager": "npm@11.21.3",
+  "license": "MIT",
+  "devDependencies": {
+    "oxlint": "1.98.0"
+  }
 }

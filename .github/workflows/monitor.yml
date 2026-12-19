@@ -18,15 +18,36 @@ jobs:
   monitor:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # Until the BETTERFETCH_API_KEY secret is set (as in the template repo
+      # itself), the run skips with a notice instead of failing every day.
+      - name: Check for the BetterFetch API key
+        id: key
+        env:
+          BETTERFETCH_API_KEY: ${{ secrets.BETTERFETCH_API_KEY }}
+        run: |
+          if [ -n "$BETTERFETCH_API_KEY" ]; then
+            echo "present=true" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "present=false" >>"$GITHUB_OUTPUT"
+          message="BETTERFETCH_API_KEY is not set, so no sites were checked. Add it under Settings > Secrets and variables > Actions (get a free key at https://betterfetch.co)."
+          echo "::notice title=Monitor skipped::$message"
+          printf '## Site Change Monitor skipped\n\n%s\n' "$message" >>"$GITHUB_STEP_SUMMARY"
 
-      - name: Use Node.js 22
-        uses: actions/setup-node@v4
+      - name: Checkout repository
+        if: steps.key.outputs.present == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js from .nvmrc
+        if: steps.key.outputs.present == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version-file: .nvmrc
+          # The monitor installs nothing, so there is no npm cache to save.
+          package-manager-cache: false
 
       - name: Check monitored sites
+        if: steps.key.outputs.present == 'true'
         env:
           BETTERFETCH_API_KEY: ${{ secrets.BETTERFETCH_API_KEY }}
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
@@ -35,6 +56,7 @@ jobs:
         run: node monitor.mjs
 
       - name: Commit updated snapshots
+        if: steps.key.outputs.present == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
