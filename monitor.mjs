@@ -178,7 +178,7 @@ export async function scrapeSite(site, { apiKey, apiBaseUrl, timeoutMs = 45_000 
 }
 
 async function runPool(items, concurrency, worker) {
-  const results = new Array(items.length);
+  const results = Array.from({ length: items.length });
   let cursor = 0;
   let stopEarly = false;
 
