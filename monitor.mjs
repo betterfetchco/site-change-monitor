@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Site Change Monitor powered by BetterFetch (zero dependencies, Node 20+).
+ * Site Change Monitor powered by BetterFetch (zero dependencies, Node 24; see .nvmrc).
  *
  * Fetches each URL in sites.json as clean Markdown via POST /api/v1/scrape,
  * compares against snapshots/<slug>.md, updates snapshots/manifest.json,
@@ -289,7 +289,7 @@ export async function main() {
   const apiKey = resolveApiKey();
   if (!apiKey) {
     console.error(
-      "Missing BETTERFETCH_API_KEY. Set it in .env, GitHub Secrets, or run `npx -y @betterfetch/mcp login`."
+      "Missing BETTERFETCH_API_KEY. Set it in .env, GitHub Secrets, or run `npx -y github:betterfetchco/betterfetch-mcp login`."
     );
     process.exitCode = 1;
     return;

@@ -16,17 +16,17 @@ Monitor pricing pages, changelogs, docs, and competitor websites for real conten
    - *(Optional)* `ALERT_WEBHOOK_URL` = your Slack or Discord webhook URL
 3. **Edit [`sites.json`](sites.json) and run:** Add the URLs you want to watch, then open **Actions → Monitor Websites → Run workflow**.
 
-When a watched page changes, GitHub Actions commits the new Markdown snapshot and opens a GitHub Issue summarizing what changed.
+When a watched page changes, GitHub Actions commits the new Markdown snapshot and opens a GitHub Issue summarizing what changed. Until `BETTERFETCH_API_KEY` is set, each run skips with a notice instead of failing.
 
 ---
 
 ## Local Quickstart
 
-Requires **Node 20+** (no `npm install` needed).
+Requires **Node 24** (pinned in `.nvmrc`; no `npm install` needed).
 
 ```bash
 # Option A: 1-click browser login (reuses ~/.betterfetch/credentials.json)
-npx -y @betterfetch/mcp login
+npx -y github:betterfetchco/betterfetch-mcp login
 node monitor.mjs
 
 # Option B: environment variable or .env file
