@@ -69,8 +69,8 @@ Edit [`sites.json`](sites.json) directly on GitHub or locally:
 
 On BetterFetch's **Free plan (1,500 credits/month, concurrency 3)**:
 
-- **50 pages** monitored **once per day** = ~1,500 credits/month → **$0/mo**
-- **12 pages** monitored **4× per day** = ~1,440 credits/month → **$0/mo**
+- **48 pages** monitored **once per day** = up to 1,488 credits/month → **$0/mo**
+- **12 pages** monitored **4× per day** = up to 1,488 credits/month → **$0/mo**
 
 Need higher volume or frequency? See plans at [betterfetch.co/dashboard?tab=billing](https://betterfetch.co/dashboard?tab=billing).
 
