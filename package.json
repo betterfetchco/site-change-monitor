@@ -17,6 +17,6 @@
   "packageManager": "npm@11.21.3",
   "license": "MIT",
   "devDependencies": {
-    "oxlint": "1.98.0"
+    "oxlint": "1.99.0"
   }
 }
